@@ -1,0 +1,67 @@
+{
+  "global_settings": {
+    "target_region": "USA",
+    "target_currency": "USD",
+    "seo_region_rules": "Target strictly United States audiences. Use US spelling, USD pricing, and high-intent US hashtags (#USA, #USFinance, #MoneySavingTipsUSA)."
+  },
+  "niches": [
+    {
+      "niche_id": "niche_01_usa_debit_cashback",
+      "niche_name": "USA Debit-Based Cashback & Receipt Apps",
+      "discovery_prompt": "Find legitimate United States cashback apps and debit-card rewards platforms (such as Rakuten, Upside, Ibotta, Fetch, Fluz, PayPal Debit). STRICT COMPLIANCE RULE: Exclude all credit cards, Buy Now Pay Later (BNPL), payday loans, and interest-bearing products. Only include debit-linked, bank-linked, or receipt-based cashback apps available in the USA.",
+      "voice_id": "en-US-ChristopherNeural",
+      "visual_style": "clean modern US fintech mobile app aesthetic, crisp emerald green and white UI, smartphone screen mockups, 9:16 vertical, no text",
+      "yt_project": "PROJECT_1",
+      "yt_secret_name": "YT_TOKEN_NICHE_01",
+      "ig_account_id": "",
+      "ig_secret_name": "IG_TOKEN_NICHE_01",
+      "used_keywords": [],
+      "completed_situations": [],
+      "manual_action_required": [],
+      "enriched_tools": [
+        {
+          "id": "upside",
+          "name": "Upside",
+          "network": "impact",
+          "merchant_domain": "upside.com",
+          "price": "Free",
+          "strengths": "Instant cashback on US gas stations, groceries, and restaurants using any linked debit card",
+          "weakness": "Requires claiming offers in-app before paying",
+          "affiliate_link": "https://upside.com"
+        },
+        {
+          "id": "ibotta",
+          "name": "Ibotta",
+          "network": "impact",
+          "merchant_domain": "ibotta.com",
+          "price": "Free",
+          "strengths": "High-payout grocery and Walmart/Target debit and receipt cashback across the USA",
+          "weakness": "$20 minimum withdrawal threshold",
+          "affiliate_link": "https://ibotta.com"
+        },
+        {
+          "id": "rakuten",
+          "name": "Rakuten",
+          "network": "rakuten",
+          "merchant_domain": "rakuten.com",
+          "price": "Free",
+          "strengths": "Highest online shopping cashback rates at 3,500+ US retailers via debit or PayPal payout",
+          "weakness": "Payouts sent quarterly rather than instantly",
+          "affiliate_link": "https://rakuten.com"
+        }
+      ],
+      "situations": [
+        {
+          "id": "usa_weekly_groceries_debit",
+          "title": "USA Weekly Grocery Runs Using Only a Debit Card",
+          "key_criteria": "Supermarket coverage, debit card linking ease, minimum cashout speed"
+        },
+        {
+          "id": "usa_gas_commute_savings",
+          "title": "Daily US Commuters Saving on Gas & Convenience Stores",
+          "key_criteria": "Cents-per-gallon savings, participating US gas stations, instant payout"
+        }
+      ]
+    }
+  ]
+}
