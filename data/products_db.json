@@ -15,8 +15,12 @@
       "yt_secret_name": "YT_TOKEN_NICHE_01",
       "ig_account_id": "",
       "ig_secret_name": "IG_TOKEN_NICHE_01",
-      "used_keywords": [],
-      "completed_situations": [],
+      "used_keywords": [
+        "GROCERY"
+      ],
+      "completed_situations": [
+        "usa_weekly_groceries_debit"
+      ],
       "manual_action_required": [],
       "enriched_tools": [
         {
