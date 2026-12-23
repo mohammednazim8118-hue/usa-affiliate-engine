@@ -6,7 +6,9 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 
 def call_gemini(prompt: str) -> dict:
-    url = f"https://googleapis.com{GEMINI_API_KEY}"
+    host = "https://googleapis.com"
+    path = f"/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    url = f"https://{host}{path}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7}
@@ -16,7 +18,8 @@ def call_gemini(prompt: str) -> dict:
     return json.loads(res.json()["candidates"][0]["content"]["parts"][0]["text"])
 
 def call_groq(prompt: str) -> dict:
-    url = "https://groq.com"
+    host = "https://groq.com"
+    url = f"https://{host}/openai/v1/chat/completions"
     headers = {"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}
     payload = {
         "model": "llama-3.3-70b-versatile",
