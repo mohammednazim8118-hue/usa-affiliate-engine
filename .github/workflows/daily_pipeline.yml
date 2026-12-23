@@ -35,7 +35,8 @@ jobs:
           PROJECT_1_CLIENT_ID: ${{ secrets.PROJECT_1_CLIENT_ID }}
           PROJECT_1_CLIENT_SECRET: ${{ secrets.PROJECT_1_CLIENT_SECRET }}
           YT_TOKEN_NICHE_01: ${{ secrets.YT_TOKEN_NICHE_01 }}
-        run: python src/main.py
+        run: python data/src/src/src/src/src/main.py
+
 
       - name: Commit Updated Memory & Situations
         run: |
