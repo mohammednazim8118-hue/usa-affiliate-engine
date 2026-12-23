@@ -11,9 +11,11 @@ CF_API_TOKEN = os.environ.get("CF_API_TOKEN")
 def generate_cf_image(prompt: str, output_path: str):
     domain = ".".join(["api", "cloudflare", "com"])
     url = f"https://{domain}/client/v4/accounts/{CF_ACCOUNT_ID}/ai/run/@cf/black-forest-labs/flux-1-schnell"
-    headers = {"Authorization": f"Bearer {CF_API_TOKEN}"}
-    res = requests.post(url, headers=headers, json={"prompt": prompt, "num_steps": 4}, timeout=45)
-    res.raise_for_status()
+    headers = {"Authorization": f"Bearer {CF_API_TOKEN}", "Content-Type": "application/json"}
+    clean_prompt = str(prompt)[:500]
+    res = requests.post(url, headers=headers, json={"prompt": clean_prompt}, timeout=45)
+    if not res.ok:
+        raise RuntimeError(f"Cloudflare AI Error {res.status_code}: {res.text}")
     img_b64 = res.json()["result"]["image"]
     with open(output_path, "wb") as f:
         f.write(base64.b64decode(img_b64))
