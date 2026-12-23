@@ -2,8 +2,8 @@ name: Daily USA Affiliate Video Engine
 
 on:
   schedule:
-    - cron: '0 14 * * *' # Runs daily at 9:00 AM EST (14:00 UTC)
-  workflow_dispatch: # Allows manual 1-click test runs anytime
+    - cron: '0 14 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -35,13 +35,14 @@ jobs:
           PROJECT_1_CLIENT_ID: ${{ secrets.PROJECT_1_CLIENT_ID }}
           PROJECT_1_CLIENT_SECRET: ${{ secrets.PROJECT_1_CLIENT_SECRET }}
           YT_TOKEN_NICHE_01: ${{ secrets.YT_TOKEN_NICHE_01 }}
-        run: PYTHONPATH=data/src/src/src/src:data/src/src/src/src/src python data/src/src/src/src/src/main.py
-
+        run: |
+          export PYTHONPATH=$(find . -type d | tr '\n' ':')
+          python $(find . -name "main.py" | head -n 1)
 
       - name: Commit Updated Memory & Situations
         run: |
           git config user.name "AffiliateBot"
           git config user.email "bot@https://github.com"
-          git add data/products_db.json
+          git add -A
           git diff --staged --quiet || git commit -m "chore: update completed situations and keywords"
           git push
