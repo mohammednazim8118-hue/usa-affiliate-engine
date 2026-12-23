@@ -25,7 +25,7 @@ def register_keyword_in_kv(niche_id: str, keyword: str, compared_tools: list, ra
     )
 
     kv_key = f"{niche_id}:{keyword.upper()}"
-    url = f"https://cloudflare.com{CF_ACCOUNT_ID}/storage/kv/namespaces/{CF_KV_NAMESPACE_ID}/values/{kv_key}"
+    url = "https://cloudflare.com" + str(CF_ACCOUNT_ID) + "/storage/kv/namespaces/" + str(CF_KV_NAMESPACE_ID) + "/values/" + kv_key
     headers = {"Authorization": f"Bearer {CF_API_TOKEN}", "Content-Type": "application/json"}
     res = requests.put(url, headers=headers, data=json.dumps({"dm_payload": dm_payload}), timeout=20)
     res.raise_for_status()
