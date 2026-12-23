@@ -27,10 +27,13 @@ async def generate_voice_and_subs(full_script: str, voice_id: str, audio_path: s
         async for chunk in communicate.stream():
             if chunk["type"] == "audio":
                 audio_file.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
+            elif chunk["type"] in ("WordBoundary", "SentenceBoundary"):
                 submaker.feed(chunk)
+    srt_content = submaker.get_srt().strip()
+    if not srt_content:
+        srt_content = f"1\n00:00:00,000 --> 00:00:50,000\n{full_script[:120]}...\n"
     with open(srt_path, "w", encoding="utf-8") as srt_file:
-        srt_file.write(submaker.get_srt())
+        srt_file.write(srt_content + "\n")
 
 def build_video(script_data: dict, voice_id: str, work_dir: str = "/tmp/video_build") -> str:
     os.makedirs(work_dir, exist_ok=True)
@@ -60,7 +63,7 @@ def build_video(script_data: dict, voice_id: str, work_dir: str = "/tmp/video_bu
 
     vf_filter = (
         f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-        f"subtitles={srt_path}:force_style='Alignment=2,FontSize=18,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,MarginV=180',"
+        f"subtitles={srt_path}:force_style='Alignment=2,FontSize=16,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,MarginV=180',"
         f"drawtext=text='UPDATED USA RANK CHART\\n\\n{chart_text}':fontcolor=white:fontsize=44:box=1:boxcolor=black@0.85:boxborderw=30:x=(w-text_w)/2:y=(h-text_h)/2:enable='between(t,50,55)',"
         f"drawtext=text='COMMENT\\n{keyword}\\nFOR ALL USA LINKS':fontcolor=yellow:fontsize=62:box=1:boxcolor=black@0.9:boxborderw=35:x=(w-text_w)/2:y=(h-text_h)/2:enable='between(t,55,60)'"
     )
