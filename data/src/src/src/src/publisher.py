@@ -25,7 +25,7 @@ def register_keyword_in_kv(niche_id: str, keyword: str, compared_tools: list, ra
     )
 
     kv_key = f"{niche_id}:{keyword.upper()}"
-        domain = ".".join(["api", "cloudflare", "com"])
+    domain = ".".join(["api", "cloudflare", "com"])
     url = f"https://{domain}/client/v4/accounts/{CF_ACCOUNT_ID}/storage/kv/namespaces/{CF_KV_NAMESPACE_ID}/values/{kv_key}"
     headers = {"Authorization": f"Bearer {CF_API_TOKEN}", "Content-Type": "application/json"}
     res = requests.put(url, headers=headers, data=json.dumps({"dm_payload": dm_payload}), timeout=20)
@@ -41,10 +41,11 @@ def upload_to_youtube(video_path: str, script_data: dict, compared_tools: list, 
         print(f"[YouTube Skip] Missing OAuth secrets for {yt_secret_name}. Video built at {video_path}")
         return None
 
+    oauth_domain = ".".join(["oauth2", "googleapis", "com"])
     creds = Credentials(
         token=None,
         refresh_token=refresh_token,
-        token_uri="https://googleapis.com",
+        token_uri=f"https://{oauth_domain}/token",
         client_id=client_id,
         client_secret=client_secret
     )
@@ -65,7 +66,6 @@ def upload_to_youtube(video_path: str, script_data: dict, compared_tools: list, 
     response = youtube.videos().insert(part="snippet,status", body=body, media_body=media).execute()
     video_id = response["id"]
 
-    # Post comment with ranked links + FTC disclosure
     links_list = "\n".join([f"{line} -> {compared_tools[idx]['affiliate_link']}" for idx, line in enumerate(script_data["rank_chart"]) if idx < len(compared_tools)])
     comment_text = (
         f"🇺🇸 RANKED USA LINKS FROM TODAY'S COMPARISON:\n\n"
