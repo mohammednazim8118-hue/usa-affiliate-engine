@@ -7,7 +7,7 @@ GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 
 def call_gemini(prompt: str) -> dict:
     domain = ".".join(["generativelanguage", "googleapis", "com"])
-    path = "/".join(["v1beta", "models", "gemini-3.5-flash-lite:generateContent"])
+    path = "/".join(["v1beta", "models", "gemini-3-flash-preview:generateContent"])
     url = f"https://{domain}/{path}?key={GEMINI_API_KEY}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -104,7 +104,7 @@ ADDITIONAL RULES:
 - Generate 9 vertical 9:16 image prompts (3 for Act 1, 5 for Act 2, 1 clean dark background for Acts 3-4) matching: "{niche['visual_style']}".
 - Optimize `seo_title`, `seo_description`, and `hashtags` specifically for United States search traffic.
 
-Return ONLY valid JSON:
+Return ONLY valid JSON with these exact top-level keys:
 {{
   "keyword": "GASBACK",
   "rank_chart": [
@@ -118,11 +118,23 @@ Return ONLY valid JSON:
     "act3_50_55s": "Spoken text for 50-55s rank chart reveal...",
     "act4_55_60s": "Spoken text for 55-60s keyword CTA..."
   }},
-  "image_prompts": ["prompt 1", "prompt 2", "... 9 prompts total"],
+  "image_prompts": ["prompt 1", "prompt 2", "prompt 3", "prompt 4", "prompt 5", "prompt 6", "prompt 7", "prompt 8", "prompt 9"],
   "seo_title": "Best USA Cashback App for {situation['title']}? (Ranked)",
   "seo_description": "2-sentence USA comparison summary + #USA hashtags",
   "hashtags": ["#CashbackApps", "#MoneySavingTipsUSA", "#PersonalFinanceUSA", "#DebitRewards", "#FintechUSA"]
 }}
 """
     data = ask_llm(prompt)
+
+    # Normalize keys safely in case failover LLM renames or shortens lists
+    prompts = data.get("image_prompts") or data.get("images") or data.get("prompts") or []
+    while len(prompts) < 9:
+        prompts.append(niche["visual_style"])
+    data["image_prompts"] = prompts[:9]
+    data.setdefault("keyword", "CASHUSA")
+    data.setdefault("rank_chart", [f"#{i+1} {t['name']}" for i, t in enumerate(compared_tools)])
+    data.setdefault("seo_title", f"Best USA Cashback App for {situation['title']}")
+    data.setdefault("seo_description", f"Comparing top USA debit cashback apps for {situation['title']}.")
+    data.setdefault("hashtags", ["#CashbackApps", "#PersonalFinanceUSA", "#MoneySavingTipsUSA"])
+
     return data, situation["id"], compared_tools
