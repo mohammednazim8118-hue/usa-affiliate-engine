@@ -9,7 +9,7 @@ CF_ACCOUNT_ID = os.environ.get("CF_ACCOUNT_ID")
 CF_API_TOKEN = os.environ.get("CF_API_TOKEN")
 
 def generate_cf_image(prompt: str, output_path: str):
-    domain = ".".join(["api", "cloudflare", "com"])
+       domain = ".".join(["api", "cloudflare", "com"])
     url = f"https://{domain}/client/v4/accounts/{CF_ACCOUNT_ID}/ai/run/@cf/black-forest-labs/flux-1-schnell"
     headers = {"Authorization": f"Bearer {CF_API_TOKEN}"}
     res = requests.post(url, headers=headers, json={"prompt": prompt, "num_steps": 4}, timeout=45)
