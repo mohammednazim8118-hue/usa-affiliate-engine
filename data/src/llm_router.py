@@ -7,11 +7,11 @@ GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 
 def call_gemini(prompt: str) -> dict:
     domain = ".".join(["generativelanguage", "googleapis", "com"])
-    path = "/".join(["v1beta", "models", "gemini-2.5-flash:generateContent"])
+    path = "/".join(["v1beta", "models", "gemini-3.5-flash-lite:generateContent"])
     url = f"https://{domain}/{path}?key={GEMINI_API_KEY}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7}
+        "generationConfig": {"responseMimeType": "application/json"}
     }
     res = requests.post(url, json=payload, timeout=30)
     res.raise_for_status()
@@ -23,7 +23,7 @@ def call_groq(prompt: str) -> dict:
     url = f"https://{domain}/{path}"
     headers = {"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}
     payload = {
-        "model": "llama-3.3-70b-versatile",
+        "model": "openai/gpt-oss-120b",
         "messages": [{"role": "user", "content": prompt}],
         "response_format": {"type": "json_object"},
         "temperature": 0.7
@@ -31,7 +31,6 @@ def call_groq(prompt: str) -> dict:
     res = requests.post(url, headers=headers, json=payload, timeout=30)
     res.raise_for_status()
     return json.loads(res.json()["choices"][0]["message"]["content"])
-
 
 def ask_llm(prompt: str) -> dict:
     try:
