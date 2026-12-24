@@ -16,10 +16,12 @@
       "ig_account_id": "",
       "ig_secret_name": "IG_TOKEN_NICHE_01",
       "used_keywords": [
-        "GROCERY"
+        "GROCERY",
+        "GASUP"
       ],
       "completed_situations": [
-        "usa_weekly_groceries_debit"
+        "usa_weekly_groceries_debit",
+        "usa_gas_commute_savings"
       ],
       "manual_action_required": [],
       "enriched_tools": [
