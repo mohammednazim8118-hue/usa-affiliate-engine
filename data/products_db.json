@@ -17,11 +17,13 @@
       "ig_secret_name": "IG_TOKEN_NICHE_01",
       "used_keywords": [
         "GROCERY",
-        "GASUP"
+        "GASUP",
+        "TURKEY"
       ],
       "completed_situations": [
         "usa_weekly_groceries_debit",
-        "usa_gas_commute_savings"
+        "usa_gas_commute_savings",
+        "holiday_hosting_bulk_prep"
       ],
       "manual_action_required": [],
       "enriched_tools": [
@@ -66,6 +68,56 @@
           "id": "usa_gas_commute_savings",
           "title": "Daily US Commuters Saving on Gas & Convenience Stores",
           "key_criteria": "Cents-per-gallon savings, participating US gas stations, instant payout"
+        },
+        {
+          "id": "holiday_hosting_bulk_prep",
+          "title": "The Thanksgiving Host Purchasing Specific Brand-Name Ingredients",
+          "key_criteria": "Manufacturer-specific rebates, high SKU volume coverage, instant receipt verification"
+        },
+        {
+          "id": "dorm_room_electronics_setup",
+          "title": "College Student Outfitting a Dorm with High-Ticket Tech and Small Appliances",
+          "key_criteria": "Affiliate merchant depth, browser extension automation, high-percentage cashback on big-box retail"
+        },
+        {
+          "id": "client_lunch_business_traveler",
+          "title": "Corporate Traveler Charging Frequent Mid-Tier Chain Restaurant Meals",
+          "key_criteria": "Card-link automation, geolocation-based merchant discovery, no-scan transaction processing"
+        },
+        {
+          "id": "organic_specialty_diet_shopper",
+          "title": "Health-Conscious Buyer Sourcing Niche Keto or Gluten-Free Brands at Regional Grocers",
+          "key_criteria": "Item-level coupon stacking, specialty brand partnerships, digital receipt integration"
+        },
+        {
+          "id": "luxury_skincare_annual_restock",
+          "title": "The Beauty Enthusiast Purchasing Premium Cosmetics via High-End Department Stores",
+          "key_criteria": "Luxury brand availability, quarterly payout consolidation, loyalty program stacking"
+        },
+        {
+          "id": "weekend_sports_team_carpool",
+          "title": "Travel Sports Parent Managing Group Dining at Quick-Service Franchises",
+          "key_criteria": "Localized dining offers, real-time reward processing, debit-linked convenience"
+        },
+        {
+          "id": "new_parent_diaper_subscription_alternative",
+          "title": "New Parent Buying Bulk Baby Supplies via Retailer Pickup Services",
+          "key_criteria": "Bulk-buy SKU coverage, manufacturer rebate ceiling, app-based price tracking"
+        },
+        {
+          "id": "remote_work_home_office_upgrade",
+          "title": "Freelancer Investing in Ergonomic Furniture and High-End Peripherals",
+          "key_criteria": "Store-brand exclusivity, high-value percentage rewards, affiliate network reach"
+        },
+        {
+          "id": "cross_state_moving_truck_fueling",
+          "title": "One-Time Long-Distance Relocator Fueling Heavy Vehicles at Interstate Hubs",
+          "key_criteria": "Geographic availability outside home zip, real-time price comparison, high-volume fuel rewards"
+        },
+        {
+          "id": "seasonal_wardrobe_update_for_professionals",
+          "title": "Professional Updating Business Casual Attire via Online Apparel Aggregators",
+          "key_criteria": "Coupon code synergy, referral bonus incentives, 'Big Fat Check' payout model"
         }
       ]
     }
