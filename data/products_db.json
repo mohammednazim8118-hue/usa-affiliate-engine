@@ -18,12 +18,14 @@
       "used_keywords": [
         "GROCERY",
         "GASUP",
-        "TURKEY"
+        "TURKEY",
+        "DORMDEAL"
       ],
       "completed_situations": [
         "usa_weekly_groceries_debit",
         "usa_gas_commute_savings",
-        "holiday_hosting_bulk_prep"
+        "holiday_hosting_bulk_prep",
+        "dorm_room_electronics_setup"
       ],
       "manual_action_required": [],
       "enriched_tools": [
