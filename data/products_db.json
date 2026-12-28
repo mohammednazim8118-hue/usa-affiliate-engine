@@ -19,15 +19,30 @@
         "GROCERY",
         "GASUP",
         "TURKEY",
-        "DORMDEAL"
+        "DORMDEAL",
+        "GASBACK"
       ],
       "completed_situations": [
         "usa_weekly_groceries_debit",
         "usa_gas_commute_savings",
         "holiday_hosting_bulk_prep",
-        "dorm_room_electronics_setup"
+        "dorm_room_electronics_setup",
+        "client_lunch_business_traveler"
       ],
-      "manual_action_required": [],
+      "manual_action_required": [
+        {
+          "name": "Fetch",
+          "merchant_domain": "fetch.com",
+          "likely_network": "direct_referral",
+          "status": "Awaiting manual affiliate link"
+        },
+        {
+          "name": "Dosh",
+          "merchant_domain": "dosh.cash",
+          "likely_network": "direct_referral",
+          "status": "Awaiting manual affiliate link"
+        }
+      ],
       "enriched_tools": [
         {
           "id": "upside",
