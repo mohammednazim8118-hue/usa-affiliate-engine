@@ -20,14 +20,16 @@
         "GASUP",
         "TURKEY",
         "DORMDEAL",
-        "GASBACK"
+        "GASBACK",
+        "KETOSAVE"
       ],
       "completed_situations": [
         "usa_weekly_groceries_debit",
         "usa_gas_commute_savings",
         "holiday_hosting_bulk_prep",
         "dorm_room_electronics_setup",
-        "client_lunch_business_traveler"
+        "client_lunch_business_traveler",
+        "organic_specialty_diet_shopper"
       ],
       "manual_action_required": [
         {
