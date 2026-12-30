@@ -21,7 +21,8 @@
         "TURKEY",
         "DORMDEAL",
         "GASBACK",
-        "KETOSAVE"
+        "KETOSAVE",
+        "GLOWUP"
       ],
       "completed_situations": [
         "usa_weekly_groceries_debit",
@@ -29,7 +30,8 @@
         "holiday_hosting_bulk_prep",
         "dorm_room_electronics_setup",
         "client_lunch_business_traveler",
-        "organic_specialty_diet_shopper"
+        "organic_specialty_diet_shopper",
+        "luxury_skincare_annual_restock"
       ],
       "manual_action_required": [
         {
