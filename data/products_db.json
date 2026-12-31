@@ -22,7 +22,8 @@
         "DORMDEAL",
         "GASBACK",
         "KETOSAVE",
-        "GLOWUP"
+        "GLOWUP",
+        "TEAMDEAL"
       ],
       "completed_situations": [
         "usa_weekly_groceries_debit",
@@ -31,7 +32,8 @@
         "dorm_room_electronics_setup",
         "client_lunch_business_traveler",
         "organic_specialty_diet_shopper",
-        "luxury_skincare_annual_restock"
+        "luxury_skincare_annual_restock",
+        "weekend_sports_team_carpool"
       ],
       "manual_action_required": [
         {
