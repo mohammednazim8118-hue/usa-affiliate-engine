@@ -23,7 +23,8 @@
         "GASBACK",
         "KETOSAVE",
         "GLOWUP",
-        "TEAMDEAL"
+        "TEAMDEAL",
+        "BABYSAVE"
       ],
       "completed_situations": [
         "usa_weekly_groceries_debit",
@@ -33,7 +34,8 @@
         "client_lunch_business_traveler",
         "organic_specialty_diet_shopper",
         "luxury_skincare_annual_restock",
-        "weekend_sports_team_carpool"
+        "weekend_sports_team_carpool",
+        "new_parent_diaper_subscription_alternative"
       ],
       "manual_action_required": [
         {
